@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0a1e" />
+  <meta name="description" content="D&D Ambiance — Soundboard & session music player for tabletop RPGs" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>D&D Ambiance</title>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="app-header">
+      <h1>⚔️ D&D Ambiance</h1>
+    </header>
+
+    <!-- Session Player Panel -->
+    <section id="session-panel">
+      <div id="session-header">
+        <h2>🎵 Session Player</h2>
+        <div id="session-controls">
+          <select id="session-select">
+            <option value="">— Select Session —</option>
+          </select>
+          <button id="add-session-btn" class="icon-btn" title="New Session">＋</button>
+        </div>
+      </div>
+
+      <div id="scenarios-container">
+        <div id="scenarios-list"></div>
+        <button id="add-scenario-btn" class="btn-secondary" style="display:none;">+ Add Scenario</button>
+      </div>
+
+      <!-- Now Playing Bar -->
+      <div id="now-playing" class="hidden">
+        <div id="now-playing-info">
+          <span id="now-playing-label">Not playing</span>
+          <span id="now-playing-time">0:00 / 0:00</span>
+        </div>
+        <input type="range" id="music-progress" min="0" max="100" value="0" step="0.1" />
+        <div id="playback-controls">
+          <button id="music-prev-btn" class="icon-btn" title="Previous">⏮</button>
+          <button id="music-play-btn" class="icon-btn play-btn" title="Play/Pause">▶</button>
+          <button id="music-next-btn" class="icon-btn" title="Next">⏭</button>
+          <button id="music-loop-btn" class="icon-btn" title="Loop">🔁</button>
+          <div id="volume-control">
+            <span>🔊</span>
+            <input type="range" id="music-volume" min="0" max="100" value="80" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soundboard Panel -->
+    <section id="soundboard-panel">
+      <div id="soundboard-header">
+        <h2>🔊 Soundboard</h2>
+      </div>
+      <div id="soundboard-grid"></div>
+      <button id="add-sound-btn" class="btn-secondary" style="width:100%; margin-top: 0.5rem;">＋ Add Sound</button>
+    </section>
+  </div>
+
+  <!-- Modal: Edit Sound -->
+  <div id="sound-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="sound-modal-title">Add Sound</h3>
+      <label for="sound-label-input">Label</label>
+      <input type="text" id="sound-label-input" placeholder="e.g. Thunder" maxlength="20" />
+      <label for="sound-color-input">Color</label>
+      <input type="color" id="sound-color-input" value="#8b5cf6" />
+      <label>Audio File</label>
+      <div id="sound-file-zone">
+        <input type="file" id="sound-file-input" accept="audio/*" />
+        <span id="sound-file-name">No file selected</span>
+      </div>
+      <div class="modal-actions">
+        <button id="sound-delete-btn" class="btn-danger hidden">Delete</button>
+        <div class="modal-actions-right">
+          <button id="sound-cancel-btn" class="btn-secondary">Cancel</button>
+          <button id="sound-save-btn" class="btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Session -->
+  <div id="session-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="session-modal-title">New Session</h3>
+      <label for="session-name-input">Session Name</label>
+      <input type="text" id="session-name-input" placeholder="e.g. Dragon's Lair Campaign" maxlength="40" />
+      <div class="modal-actions">
+        <button id="session-delete-btn" class="btn-danger hidden">Delete Session</button>
+        <div class="modal-actions-right">
+          <button id="session-cancel-btn" class="btn-secondary">Cancel</button>
+          <button id="session-save-btn" class="btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Scenario -->
+  <div id="scenario-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="scenario-modal-title">Add Scenario</h3>
+      <label for="scenario-name-input">Scenario Name</label>
+      <input type="text" id="scenario-name-input" placeholder="e.g. Tavern Scene" maxlength="40" />
+      <label>Music File</label>
+      <div id="scenario-file-zone">
+        <input type="file" id="scenario-file-input" accept="audio/*" />
+        <span id="scenario-file-name">No file selected</span>
+      </div>
+      <div class="modal-actions">
+        <button id="scenario-delete-btn" class="btn-danger hidden">Delete Scenario</button>
+        <div class="modal-actions-right">
+          <button id="scenario-cancel-btn" class="btn-secondary">Cancel</button>
+          <button id="scenario-save-btn" class="btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

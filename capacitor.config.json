@@ -1,0 +1,5 @@
+{
+  "appId": "com.soundboard.app",
+  "appName": "Soundboard",
+  "webDir": "dist"
+}
